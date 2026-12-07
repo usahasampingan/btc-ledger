@@ -224,7 +224,11 @@ function decideInner(line: string): object {
           btc -= p.spend;
           a.qty += q;
           filledTrades += 1;
-          a.peakClose = closeF;
+          // Peak starts at the fill price (this candle's open), not its close:
+          // the trailing stop measures the fall from what the position was
+          // actually bought at. Section 2 still ratchets the peak up with
+          // later closes, exactly as the V5 design specifies.
+          a.peakClose = Number(openBig);
         }
         // q == 0: rejected at the fill, takes no BTC.
       } else {
